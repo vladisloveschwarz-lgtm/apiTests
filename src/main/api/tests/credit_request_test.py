@@ -109,7 +109,7 @@ class TestCreditRequest:
         assert first_credit_from_db.id == first_credit_request_response.creditId
 
         second_credit_request_request = CreditRequestRequest(accountId=second_credit_secret_user_account_id, amount=credit_amount, termMonths=12)
-        api_manager.user_steps.credit_request(create_credit_user_request ,second_credit_request_request, ResponseSpecs().request_not_found())            # Рассинхрон с документацией. Должно быть 403
+        api_manager.user_steps.credit_request(create_credit_user_request ,second_credit_request_request, ResponseSpecs().request_not_found())            # Рассинхрон с документацией. Должно быть 403.
 
         second_credit_from_db = Credit.get_credit_by_account_id_and_amount(db_session, second_credit_secret_user_account_id, credit_amount)
         assert second_credit_from_db is None
