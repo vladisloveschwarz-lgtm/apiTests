@@ -22,7 +22,7 @@ class TestTransfer:
             (9000, 10000),
         ]
     )
-    def test_transfer_between_own_accounts(self, deposit_amount, transfer_amount, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
+    def test_transfer_between_own_accounts(self, deposit_amount: int, transfer_amount: int, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
         first_account_response = api_manager.user_steps.create_account(create_user_request)
         first_account_id = first_account_response.id
 
@@ -63,7 +63,7 @@ class TestTransfer:
             (9000, 10001),
         ]
     )
-    def test_transfer_invalid_amount(self, deposit_amount, transfer_amount, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
+    def test_transfer_invalid_amount(self, deposit_amount: int, transfer_amount: int, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
         first_account_response = api_manager.user_steps.create_account(create_user_request)
 
         first_account_id = first_account_response.id
@@ -101,7 +101,7 @@ class TestTransfer:
             (9000, 4000),
         ]
     )
-    def test_transfer_to_another_user_account(self, deposit_amount, transfer_amount, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest, second_create_user_request: CreateUserRequest):         # Сделал вторую фикстуру для тестов, где нужно будет два пользователя, чтобы не возвращаться к ручному созданию.
+    def test_transfer_to_another_user_account(self, deposit_amount: int, transfer_amount: int, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest, second_create_user_request: CreateUserRequest):         # Сделал вторую фикстуру для тестов, где нужно будет два пользователя, чтобы не возвращаться к ручному созданию.
         create_first_user_account_response = api_manager.user_steps.create_account(create_user_request)
 
         first_user_account_id = create_first_user_account_response.id
@@ -145,7 +145,7 @@ class TestTransfer:
             (9000, 9001),
         ]
     )
-    def test_insufficient_balance(self, deposit_amount, transfer_amount, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
+    def test_insufficient_balance(self, deposit_amount: int, transfer_amount: int, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
         first_account_response = api_manager.user_steps.create_account(create_user_request)
 
         first_account_id = first_account_response.id

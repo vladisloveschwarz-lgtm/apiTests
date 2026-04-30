@@ -17,7 +17,7 @@ class TestAccountDeposit:
             9000,
         ]
     )
-    def test_account_deposit_valid(self, amount, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
+    def test_account_deposit_valid(self, amount: int, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
         account_response = api_manager.user_steps.create_account(create_user_request)
 
         assert account_response.balance == 0
@@ -41,7 +41,7 @@ class TestAccountDeposit:
             9001,
         ]
     )
-    def test_account_deposit_invalid(self, amount, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
+    def test_account_deposit_invalid(self, amount: int, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
         account_response = api_manager.user_steps.create_account(create_user_request)
 
         assert account_response.balance == 0

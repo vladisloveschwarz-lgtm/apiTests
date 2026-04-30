@@ -19,7 +19,7 @@ class TestCreditRequest:
             15000,
         ]
     )
-    def test_credit_request_valid_amount(self, credit_amount, db_session: Session, api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
+    def test_credit_request_valid_amount(self, credit_amount: int, db_session: Session, api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
         response = api_manager.user_steps.create_account(create_credit_user_request)
 
         assert response.balance == 0
@@ -46,7 +46,7 @@ class TestCreditRequest:
             15001,
         ]
     )
-    def test_credit_request_invalid_credit_amount(self, credit_amount, db_session: Session, api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
+    def test_credit_request_invalid_credit_amount(self, credit_amount: int, db_session: Session, api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
         response = api_manager.user_steps.create_account(create_credit_user_request)
 
         assert response.balance == 0
@@ -66,7 +66,7 @@ class TestCreditRequest:
             15000,
         ]
     )
-    def test_credit_request_invalid_role(self, credit_amount, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
+    def test_credit_request_invalid_role(self, credit_amount: int, db_session: Session, api_manager: ApiManager, create_user_request: CreateUserRequest):
         response = api_manager.user_steps.create_account(create_user_request)
 
         assert response.balance == 0
@@ -87,7 +87,7 @@ class TestCreditRequest:
             15000,
         ]
     )
-    def test_one_credit_account_only(self, credit_amount, db_session: Session, api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
+    def test_one_credit_account_only(self, credit_amount: int, db_session: Session, api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
         first_account_response = api_manager.user_steps.create_account(create_credit_user_request)
 
         assert first_account_response.balance == 0

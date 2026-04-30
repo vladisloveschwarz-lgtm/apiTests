@@ -17,7 +17,7 @@ class TestCreditRepay():
             (15000, 15000),
         ]
     )
-    def test_valid_credit_repay(self, credit_amount, repay_amount, db_session: Session ,api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
+    def test_valid_credit_repay(self, credit_amount: int, repay_amount: int, db_session: Session ,api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
         response = api_manager.user_steps.create_account(create_credit_user_request)
         assert response.balance == 0
         credit_secret_user_account_id = response.id
@@ -51,7 +51,7 @@ class TestCreditRepay():
             (15000, 15000),
         ]
     )
-    def test_credit_request_after_credit_repay(self, credit_amount, repay_amount, db_session: Session ,api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
+    def test_credit_request_after_credit_repay(self, credit_amount: int, repay_amount: int, db_session: Session ,api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
         response = api_manager.user_steps.create_account(create_credit_user_request)
 
         assert response.balance == 0
@@ -94,7 +94,7 @@ class TestCreditRepay():
             (15000, 7500),
         ]
     )
-    def test_cannot_partial_credit_repay(self, credit_amount, repay_amount, db_session: Session ,api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
+    def test_cannot_partial_credit_repay(self, credit_amount: int, repay_amount: int, db_session: Session ,api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
         response = api_manager.user_steps.create_account(create_credit_user_request)
 
         assert response.balance == 0
@@ -125,7 +125,7 @@ class TestCreditRepay():
             (15000, 15000),
         ]
     )
-    def test_cannot_twice_credit_repay(self, credit_amount, repay_amount, db_session: Session ,api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
+    def test_cannot_twice_credit_repay(self, credit_amount: int, repay_amount: int, db_session: Session ,api_manager: ApiManager, create_credit_user_request: CreateCreditUserRequest):
         response = api_manager.user_steps.create_account(create_credit_user_request)
 
         assert response.balance == 0

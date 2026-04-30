@@ -37,7 +37,7 @@ class TestCreateUser:
             ('Maxx6', 'PAS!SWRRD'),
         ]
     )
-    def test_create_user_invalid(self, username:str, password:str, api_manager: ApiManager, db_session: Session):
+    def test_create_user_invalid(self, username: str, password: str, api_manager: ApiManager, db_session: Session):
         create_user_request = CreateUserRequest(username=username, password=password, role="ROLE_USER")
         api_manager.admin_steps.create_invalid_user(create_user_request)
 
