@@ -1,5 +1,6 @@
 import pytest
 
+from src.main.api.classes.api_manager import ApiManager
 from src.main.api.models.login_user_request import LoginUserRequest
 
 
@@ -11,7 +12,7 @@ class TestUserLogin:
             LoginUserRequest(username="admin", password="123456")
         ]
     )
-    def test_login_admin(self, api_manager, login_user_request):
+    def test_login_admin(self, api_manager: ApiManager, login_user_request: LoginUserRequest):
         response = api_manager.admin_steps.login_user(login_user_request)
 
         assert login_user_request.username == response.user.username

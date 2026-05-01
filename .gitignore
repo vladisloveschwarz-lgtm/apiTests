@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.idea/
+.venv/
+allure-results/
+src/main/api/tests/backup_before_new_fixtures/
